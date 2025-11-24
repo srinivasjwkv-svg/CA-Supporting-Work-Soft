@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TrueBits Pro Suite – 5 | CA Office Complete Suite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1120;
+      --accent: #22c55e;
+      --accent-alt: #38bdf8;
+      --border: rgba(148,163,184,0.6);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body {
+      min-height:100vh;
+      background: radial-gradient(circle at top, #1f2937, transparent 55%), linear-gradient(135deg,#020617,#020617);
+      color:var(--text);
+    }
+
+    .app-shell {
+      max-width:1240px;
+      margin:0 auto;
+      padding:16px 10px 24px;
+      display: grid;
+      grid-template-columns:260px minmax(0,1fr);
+      gap:12px;
+    }
+
+    @media(max-width:960px){
+      .app-shell { grid-template-columns:1fr; }
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background:var(--bg-soft);
+      border-radius:var(--radius-lg);
+      border:1px solid var(--border);
+      box-shadow:0 18px 50px rgba(15,23,42,0.9);
+      padding:12px;
+      height: fit-content;
+    }
+    .brand {
+      margin-bottom:10px;
+    }
+    .brand-title {
+      font-size:14px;
+      letter-spacing: .16em;
+      text-transform:uppercase;
+      background:linear-gradient(120deg,#bbf7d0,#f97316,#38bdf8);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .brand-sub {
+      font-size:11px;
+      color:var(--muted);
+    }
+    .badge {
+      margin-top:6px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:11px;
+      padding:3px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(15,23,42,0.9);
+    }
+
+    .nav-title {
+      margin-top:8px;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--muted);
+    }
+    .nav-list {
+      list-style:none;
+      margin-top:6px;
+    }
+    .nav-item {
+      margin-bottom:4px;
+    }
+    .nav-btn {
+      width:100%;
+      text-align:left;
+      border:none;
+      border-radius:10px;
+      padding:7px 9px;
+      font-size:12px;
+      cursor:pointer;
+      background:transparent;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      gap:6px;
+      transition:background 120ms, color 120ms;
+    }
+    .nav-btn.active {
+      background:linear-gradient(135deg,#22c55e,#16a34a);
+      color:#022c22;
+      font-weight:600;
+    }
+    .nav-btn:hover:not(.active) {
+      background:rgba(15,23,42,0.9);
+      color:#e5e7eb;
+    }
+    .sidebar-footer {
+      margin-top:12px;
+      padding-top:8px;
+      border-top:1px dashed rgba(148,163,184,0.5);
+      font-size:10px;
+      color:var(--muted);
+    }
+
+    /* MAIN AREA */
+    .main {
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(51,65,85,0.9);
+      background:var(--bg-soft);
+      box-shadow:0 20px 60px rgba(15,23,42,0.9);
+      padding:12px;
+    }
+    .main-header {
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+    .main-header h1 {
+      font-size:16px;
+    }
+    .main-header small {
+      font-size:11px;
+      color:var(--muted);
+    }
+    .pill {
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.7);
+      color:var(--muted);
+    }
+    .status-line {
+      margin-top:4px;
+      font-size:10px;
+      color:var(--muted);
+    }
+
+    .module { display:none; margin-top:4px; }
+    .module.active { display:block; }
+
+    .section-title {
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--muted);
+      margin-bottom:4px;
+      margin-top:8px;
+    }
+    label {
+      font-size:11px;
+      color:var(--muted);
+      display:block;
+      margin-bottom:2px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width:100%;
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid rgba(75,85,99,0.85);
+      background:#020617;
+      color:var(--text);
+      font-size:12px;
+      outline:none;
+      margin-bottom:6px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px rgba(34,197,94,0.6);
+    }
+    .grid-2 {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:6px;
+    }
+    .grid-3 {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:6px;
+    }
+    .grid-4 {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:6px;
+    }
+    .btn-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:4px;
+      margin-bottom:6px;
+    }
+    button.btn {
+      border:none;
+      border-radius:999px;
+      padding:6px 11px;
+      font-size:11px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,#22c55e,#16a34a);
+      color:#022c22;
+      font-weight:600;
+    }
+    .btn-secondary {
+      background:rgba(15,23,42,0.95);
+      color:var(--muted);
+      border:1px solid rgba(75,85,99,0.9);
+    }
+    .btn-danger {
+      background:var(--danger);
+      color:#fee2e2;
+    }
+    .btn-warning {
+      background:var(--warning);
+      color:#422006;
+      font-weight:600;
+    }
+    .hint {
+      font-size:10px;
+      color:var(--muted);
+      line-height: 1.4;
+    }
+
+    .table-wrap {
+      margin-top:6px;
+      border-radius:var(--radius-md);
+      border:1px solid rgba(55,65,81,0.9);
+      overflow:auto;
+      max-height:400px;
+      background:#020617;
+    }
+    table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:11px;
+    }
+    th,td {
+      padding:5px 6px;
+      border-bottom:1px solid rgba(31,41,55,0.9);
+      text-align: left;
+    }
+    th {
+      position:sticky;
+      top:0;
+      background:#020617;
+      color:var(--muted);
+      font-weight:500;
+      z-index:1;
+    }
+    tr:hover td {
+      background: rgba(34, 197, 94, 0.05);
+    }
+    .tag {
+      display:inline-flex;
+      padding:2px 7px;
+      border-radius:999px;
+      font-size:9px;
+      border:1px solid rgba(148,163,184,0.65);
+      font-weight: 500;
+    }
+    .tag-ok {
+      border-color:rgba(34,197,94,0.7);
+      color:#bbf7d0;
+      background: rgba(34,197,94,0.1);
+    }
+    .tag-pending {
+      border-color:rgba(250,204,21,0.7);
+      color:#fef9c3;
+      background: rgba(250,204,21,0.1);
+    }
+    .tag-overdue {
+      border-color:rgba(248,113,113,0.7);
+      color:#fecaca;
+      background: rgba(248,113,113,0.1);
+    }
+
+    .btn-edit {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .stat-card {
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(55,65,81,0.9);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media(max-width:640px){
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ACTIVATION SCREEN -->
+<div id="activationScreen" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg, #1e3a8a, #1e40af); align-items:center; justify-content:center; z-index:10000;">
+  <div style="max-width:440px; width:100%; background:#ffffff; border-radius:16px; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,0.3); margin:20px;">
+    <h2 style="margin:0 0 12px; font-size:1.5rem; color:#1e40af; text-align:center;">🎉 Welcome to TrueBits</h2>
+    <p style="font-size:0.95rem; color:#6b7280; margin-bottom:24px; text-align:center;">CA Office Complete Suite</p>
+    
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:16px; margin-bottom:20px;">
+      <p style="font-size:0.9rem; color:#0369a1; margin:0; line-height:1.5;">
+        ✓ Complete CA Office Management<br>
+        ✓ 1-Year Subscription Validity<br>
+        ✓ All 7 Modules Included
+      </p>
+    </div>
+
+    <label style="font-size:14px; color:#374151; margin-bottom:6px; display:block; font-weight:500;">Enter Activation Code</label>
+    <input type="password" id="activationCodeInput" placeholder="Enter 16-digit code" style="width:100%; padding:12px; border-radius:8px; font-size:14px; outline:none; background-color:#f9fafb; border:1px solid #d1d5db; color:#111827; letter-spacing:0.15em; margin-bottom:16px;" />
+    
+    <button id="btnActivate" style="width:100%; background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#ffffff; border:none; padding:12px 20px; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; margin-bottom:12px;">
+      🔓 Activate Subscription
+    </button>
+    
+    <div id="activationMessage" style="font-size:0.85rem; text-align:center; margin-top:12px;"></div>
+    
+    <p style="font-size:0.75rem; color:#9ca3af; margin-top:20px; text-align:center; line-height:1.5;">
+      Need help? Contact:<br>
+      <strong style="color:#374151;">+91 9036301914</strong><br>
+      TrueBits Admin: Srinivas K V
+    </p>
+  </div>
+</div>
+
+<!-- EXPIRED SCREEN -->
+<div id="expiredScreen" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg, #b91c1c, #dc2626); align-items:center; justify-content:center; z-index:10000;">
+  <div style="max-width:440px; width:100%; background:#ffffff; border-radius:16px; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,0.3); margin:20px;">
+    <h2 style="margin:0 0 12px; font-size:1.5rem; color:#dc2626; text-align:center;">⏰ Subscription Expired</h2>
+    <p style="font-size:0.95rem; color:#6b7280; margin-bottom:24px; text-align:center;">Your 1-year subscription has ended</p>
+    
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:16px; margin-bottom:20px;">
+      <p style="font-size:0.9rem; color:#991b1b; margin:0; line-height:1.5; text-align:center;">
+        <strong>Expired on:</strong><br>
+        <span id="expiryDateDisplay"></span>
+      </p>
+    </div>
+
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:16px; margin-bottom:20px;">
+      <p style="font-size:0.85rem; color:#0369a1; margin:0 0 12px; font-weight:600;">🔐 Owner Renewal</p>
+      <label style="font-size:13px; color:#374151; margin-bottom:6px; display:block;">Owner Password</label>
+      <input type="password" id="ownerPasswordInput" placeholder="Enter owner password" style="width:100%; padding:10px; border-radius:8px; font-size:13px; outline:none; background-color:#f9fafb; border:1px solid #d1d5db; color:#111827; margin-bottom:12px;" />
+      <button id="btnRenew" style="width:100%; background:linear-gradient(135deg, #16a34a, #15803d); color:#ffffff; border:none; padding:10px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">
+        ✅ Renew for 1 Year
+      </button>
+      <div id="renewMessage" style="font-size:0.8rem; text-align:center; margin-top:8px;"></div>
+    </div>
+
+    <p style="font-size:0.8rem; color:#6b7280; margin-top:20px; text-align:center; line-height:1.6;">
+      📞 <strong>Call:</strong> +91 9036301914<br>
+      💬 <strong>WhatsApp:</strong> +91 9036301914<br>
+      <span style="font-size:0.75rem; color:#9ca3af;">TrueBits Admin: Srinivas K V</span>
+    </p>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell" style="display:none;">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title">TRUEBITS CA SUITE</div>
+      <div class="brand-sub">Complete Office Management • Karnataka</div>
+      <div class="badge">⚡ TrueBits Applications</div>
+    </div>
+
+    <div class="nav-title">Core Modules</div>
+    <ul class="nav-list">
+      <li class="nav-item"><button class="nav-btn active" data-module="mod-clients"><span class="icon">👥</span>Client Master</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-gst"><span class="icon">🧾</span>GST Returns</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-task"><span class="icon">📋</span>Task Manager</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-notice"><span class="icon">📨</span>Notices</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-billing"><span class="icon">💸</span>Billing</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-itr"><span class="icon">📄</span>ITR Tracker</button></li>
+      <li class="nav-item"><button class="nav-btn" data-module="mod-docs"><span class="icon">📂</span>Documents</button></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      Data stored locally. Offline-capable. Export to CSV anytime.
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <h1 id="moduleTitle">Client Master & Compliance</h1>
+        <small id="moduleSub">Complete client database with compliance tracking</small>
+        <div class="status-line" id="statusLine">Ready.</div>
+      </div>
+      <div>
+        <span class="pill">Offline • Complete</span>
+      </div>
+    </div>
+
+    <!-- MODULE: CLIENT MASTER -->
+    <section id="mod-clients" class="module active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalClients">0</div>
+          <div class="stat-label">Total Clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statActiveClients">0</div>
+          <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statGSTClients">0</div>
+          <div class="stat-label">GST Clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPendingReturns">0</div>
+          <div class="stat-label">Pending Returns</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit Client</div>
+      <input type="hidden" id="c_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="c_name">Client / Business Name *</label>
+          <input id="c_name" type="text" placeholder="Eg. ABC Traders" />
+        </div>
+        <div>
+          <label for="c_type">Type</label>
+          <select id="c_type">
+            <option value="Regular">Regular</option>
+            <option value="Composition">Composition</option>
+            <option value="Audit Only">Audit Only</option>
+            <option value="ITR Only">ITR Only</option>
+          </select>
+        </div>
+        <div>
+          <label for="c_partner">Partner / Incharge</label>
+          <input id="c_partner" type="text" placeholder="CA Name" />
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div>
+          <label for="c_gstin">GSTIN</label>
+          <input id="c_gstin" type="text" placeholder="29AAAAA0000A1Z5" />
+        </div>
+        <div>
+          <label for="c_pan">PAN</label>
+          <input id="c_pan" type="text" placeholder="AAAAA0000A" />
+        </div>
+        <div>
+          <label for="c_mobile">Mobile</label>
+          <input id="c_mobile" type="text" placeholder="9876543210" />
+        </div>
+        <div>
+          <label for="c_email">Email</label>
+          <input id="c_email" type="text" placeholder="client@example.com" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="c_city">City</label>
+          <input id="c_city" type="text" placeholder="Kolar / Bengaluru" />
+        </div>
+        <div>
+          <label for="c_gstFreq">GST Frequency</label>
+          <select id="c_gstFreq">
+            <option value="Monthly">Monthly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="None">None</option>
+          </select>
+        </div>
+        <div>
+          <label for="c_active">Active?</label>
+          <select id="c_active">
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveClient">➕ Save Client</button>
+        <button class="btn btn-warning" id="btnCancelEdit" style="display:none;">✕ Cancel Edit</button>
+        <button class="btn btn-secondary" id="btnSampleClients">📥 Demo Data</button>
+        <button class="btn btn-secondary" id="btnExportClients">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearClients">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Client List</div>
+      <div class="table-wrap">
+        <table id="tblClients">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>GSTIN</th>
+            <th>City</th>
+            <th>Partner</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: GST RETURNS -->
+    <section id="mod-gst" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalReturns">0</div>
+          <div class="stat-label">Total Returns</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statFiledReturns">0</div>
+          <div class="stat-label">Filed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPendingGST">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statOverdueReturns">0</div>
+          <div class="stat-label">Overdue</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit GST Return Entry</div>
+      <input type="hidden" id="g_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="g_client">Client *</label>
+          <select id="g_client"></select>
+        </div>
+        <div>
+          <label for="g_period">Period (YYYY-MM) *</label>
+          <input id="g_period" type="text" placeholder="2025-04" />
+        </div>
+        <div>
+          <label for="g_returnType">Return Type</label>
+          <select id="g_returnType">
+            <option value="GSTR-3B">GSTR-3B</option>
+            <option value="GSTR-1">GSTR-1</option>
+            <option value="CMP-08">CMP-08</option>
+            <option value="ITR">ITR</option>
+            <option value="TDS">TDS</option>
+            <option value="ROC">ROC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="g_status">Status</label>
+          <select id="g_status">
+            <option value="Pending">Pending</option>
+            <option value="Filed">Filed</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+        <div>
+          <label for="g_filedOn">Filed On</label>
+          <input id="g_filedOn" type="date" />
+        </div>
+        <div>
+          <label for="g_amount">Tax Amount (₹)</label>
+          <input id="g_amount" type="number" placeholder="0" />
+        </div>
+      </div>
+
+      <div>
+        <label for="g_notes">Notes</label>
+        <input id="g_notes" type="text" placeholder="Late fee, remarks, etc." />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveGST">✅ Save Entry</button>
+        <button class="btn btn-warning" id="btnCancelGSTEdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnFilterThisMonth">📅 This Month</button>
+        <button class="btn btn-secondary" id="btnExportGST">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearGST">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Return Status List</div>
+      <div class="table-wrap">
+        <table id="tblGST">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Period</th>
+            <th>Return</th>
+            <th>Status</th>
+            <th>Filed On</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: TASKS -->
+    <section id="mod-task" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalTasks">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statOpenTasks">0</div>
+          <div class="stat-label">Open</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statCompletedTasks">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statHighPriority">0</div>
+          <div class="stat-label">High Priority</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit Task</div>
+      <input type="hidden" id="t_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="t_client">Client *</label>
+          <select id="t_client"></select>
+        </div>
+        <div>
+          <label for="t_task">Task Description *</label>
+          <input id="t_task" type="text" placeholder="GSTR-3B, Audit, Filing" />
+        </div>
+        <div>
+          <label for="t_staff">Staff / Incharge</label>
+          <input id="t_staff" type="text" placeholder="Staff name" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="t_due">Due Date</label>
+          <input id="t_due" type="date" />
+        </div>
+        <div>
+          <label for="t_priority">Priority</label>
+          <select id="t_priority">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+        <div>
+          <label for="t_status">Status</label>
+          <select id="t_status">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="t_notes">Notes</label>
+        <textarea id="t_notes" placeholder="Task details..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveTask">➕ Save Task</button>
+        <button class="btn btn-warning" id="btnCancelTaskEdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnExportTasks">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearTasks">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Task Board</div>
+      <div class="table-wrap">
+        <table id="tblTasks">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Task</th>
+            <th>Staff</th>
+            <th>Due</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: NOTICES -->
+    <section id="mod-notice" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalNotices">0</div>
+          <div class="stat-label">Total Notices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPendingNotices">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRepliedNotices">0</div>
+          <div class="stat-label">Reply Filed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statClosedNotices">0</div>
+          <div class="stat-label">Closed</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit Notice</div>
+      <input type="hidden" id="n_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="n_client">Client *</label>
+          <select id="n_client"></select>
+        </div>
+        <div>
+          <label for="n_type">Notice Type *</label>
+          <input id="n_type" type="text" placeholder="GST, IT, TDS" />
+        </div>
+        <div>
+          <label for="n_ref">Notice No / DIN</label>
+          <input id="n_ref" type="text" placeholder="Reference number" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="n_recv">Received Date</label>
+          <input id="n_recv" type="date" />
+        </div>
+        <div>
+          <label for="n_due">Reply Due Date</label>
+          <input id="n_due" type="date" />
+        </div>
+        <div>
+          <label for="n_status">Status</label>
+          <select id="n_status">
+            <option value="Pending">Pending</option>
+            <option value="Reply Filed">Reply Filed</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="n_notes">Notes / Action</label>
+        <textarea id="n_notes" placeholder="Prepare reply, hearing, etc."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveNotice">➕ Save Notice</button>
+        <button class="btn btn-warning" id="btnCancelNoticeEdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnExportNotices">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearNotices">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Notice List</div>
+      <div class="table-wrap">
+        <table id="tblNotices">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Type</th>
+            <th>Ref No</th>
+            <th>Received</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: BILLING -->
+    <section id="mod-billing" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalBills">0</div>
+          <div class="stat-label">Total Bills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPaidBills">0</div>
+          <div class="stat-label">Paid</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPendingAmount">₹0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalRevenue">₹0</div>
+          <div class="stat-label">Revenue</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit Bill</div>
+      <input type="hidden" id="b_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="b_client">Client *</label>
+          <select id="b_client"></select>
+        </div>
+        <div>
+          <label for="b_service">Service Description *</label>
+          <input id="b_service" type="text" placeholder="GST Filing, Audit" />
+        </div>
+        <div>
+          <label for="b_amount">Amount (₹) *</label>
+          <input id="b_amount" type="number" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div>
+          <label for="b_date">Bill Date</label>
+          <input id="b_date" type="date" />
+        </div>
+        <div>
+          <label for="b_paymentDate">Payment Date</label>
+          <input id="b_paymentDate" type="date" />
+        </div>
+        <div>
+          <label for="b_mode">Payment Mode</label>
+          <select id="b_mode">
+            <option value="Pending">Pending</option>
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="NEFT">NEFT</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+        </div>
+        <div>
+          <label for="b_status">Status</label>
+          <select id="b_status">
+            <option value="Pending">Pending</option>
+            <option value="Paid">Paid</option>
+            <option value="Partial">Partial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveBilling">💰 Save Bill</button>
+        <button class="btn btn-warning" id="btnCancelBillingEdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnExportBilling">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearBilling">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Billing Records</div>
+      <div class="table-wrap">
+        <table id="tblBilling">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Service</th>
+            <th>Amount</th>
+            <th>Bill Date</th>
+            <th>Payment Date</th>
+            <th>Mode</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: ITR -->
+    <section id="mod-itr" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalITR">0</div>
+          <div class="stat-label">Total ITR</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statFiledITR">0</div>
+          <div class="stat-label">Filed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPendingITR">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRefundsExpected">0</div>
+          <div class="stat-label">Refunds Expected</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit ITR Entry</div>
+      <input type="hidden" id="i_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="i_client">Client *</label>
+          <select id="i_client"></select>
+        </div>
+        <div>
+          <label for="i_ay">Assessment Year *</label>
+          <input id="i_ay" type="text" placeholder="2024-25" />
+        </div>
+        <div>
+          <label for="i_type">ITR Type</label>
+          <select id="i_type">
+            <option value="ITR-1">ITR-1</option>
+            <option value="ITR-2">ITR-2</option>
+            <option value="ITR-3">ITR-3</option>
+            <option value="ITR-4">ITR-4</option>
+            <option value="ITR-5">ITR-5</option>
+            <option value="ITR-6">ITR-6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div>
+          <label for="i_income">Total Income (₹)</label>
+          <input id="i_income" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="i_tax">Tax Payable (₹)</label>
+          <input id="i_tax" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="i_refund">Refund Expected (₹)</label>
+          <input id="i_refund" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="i_status">Status</label>
+          <select id="i_status">
+            <option value="Pending">Pending</option>
+            <option value="Filed">Filed</option>
+            <option value="Verified">Verified</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveITR">📄 Save ITR</button>
+        <button class="btn btn-warning" id="btnCancelITREdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnExportITR">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearITR">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">ITR Records</div>
+      <div class="table-wrap">
+        <table id="tblITR">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>AY</th>
+            <th>Type</th>
+            <th>Income</th>
+            <th>Tax</th>
+            <th>Refund</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE: DOCUMENTS -->
+    <section id="mod-docs" class="module">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalDocs">0</div>
+          <div class="stat-label">Total Entries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDocsReceived">0</div>
+          <div class="stat-label">Received</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDocsPending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDocsComplete">0</div>
+          <div class="stat-label">Complete</div>
+        </div>
+      </div>
+
+      <div class="section-title">Add / Edit Document Entry</div>
+      <input type="hidden" id="d_editId" />
+      <div class="grid-3">
+        <div>
+          <label for="d_client">Client *</label>
+          <select id="d_client"></select>
+        </div>
+        <div>
+          <label for="d_period">Period (YYYY-MM) *</label>
+          <input id="d_period" type="text" placeholder="2025-04" />
+        </div>
+        <div>
+          <label for="d_type">Document Type *</label>
+          <input id="d_type" type="text" placeholder="Sales, Purchase, Bank" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="d_status">Status</label>
+          <select id="d_status">
+            <option value="Pending">Pending</option>
+            <option value="Received">Received</option>
+            <option value="Verified">Verified</option>
+          </select>
+        </div>
+        <div>
+          <label for="d_receivedDate">Received Date</label>
+          <input id="d_receivedDate" type="date" />
+        </div>
+        <div>
+          <label for="d_receivedBy">Received By</label>
+          <input id="d_receivedBy" type="text" placeholder="Staff name" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveDocs">📂 Save Entry</button>
+        <button class="btn btn-warning" id="btnCancelDocsEdit" style="display:none;">✕ Cancel</button>
+        <button class="btn btn-secondary" id="btnExportDocs">⬇ Export CSV</button>
+        <button class="btn btn-danger" id="btnClearDocs">🗑 Clear All</button>
+      </div>
+
+      <div class="section-title">Document Collection Register</div>
+      <div class="table-wrap">
+        <table id="tblDocs">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Period</th>
+            <th>Doc Type</th>
+            <th>Status</th>
+            <th>Received On</th>
+            <th>Received By</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // APP STATE & STORAGE
+  const STORAGE_KEY = "tb_ca_suite_data_v1";
+  const state = {
+    clients: [],
+    gst: [],
+    tasks: [],
+    notices: [],
+    billing: [],
+    itr: [],
+    docs: []
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        ["clients","gst","tasks","notices","billing","itr","docs"].forEach(k => {
+          if (Array.isArray(obj[k])) state[k] = obj[k];
+        });
+      }
+    } catch(e) {}
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  const $ = id => document.getElementById(id);
+
+  function setStatus(msg) {
+    $("statusLine").textContent = msg;
+  }
+
+  function genId(prefix) {
+    return prefix + Date.now() + "_" + Math.floor(Math.random()*9999);
+  }
+
+  // NAVIGATION
+  function initNav() {
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const modId = btn.getAttribute("data-module");
+        document.querySelectorAll(".module").forEach(m => m.classList.remove("active"));
+        $(modId).classList.add("active");
+        updateHeaderForModule(modId);
+        updateStats();
+      });
+    });
+  }
+
+  function updateHeaderForModule(modId) {
+    const titles = {
+      "mod-clients": ["Client Master & Compliance", "Complete client database"],
+      "mod-gst": ["GST & Return Status", "Track all GST returns"],
+      "mod-task": ["Task Manager", "Assign & track tasks"],
+      "mod-notice": ["Notice Tracker", "Track notices & deadlines"],
+      "mod-billing": ["Billing & Payments", "Track fees & payments"],
+      "mod-itr": ["ITR Tracker", "Complete ITR filing tracker"],
+      "mod-docs": ["Documents", "Document collection register"]
+    };
+    const [title, sub] = titles[modId] || ["", ""];
+    $("moduleTitle").textContent = title;
+    $("moduleSub").textContent = sub;
+    setStatus("Ready.");
+  }
+
+  function refreshClientDropdowns() {
+    ["g_client","t_client","n_client","b_client","i_client","d_client"].forEach(id => {
+      const sel = $(id);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = "<option value=''>-- Select Client --</option>";
+      state.clients.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    });
+  }
+
+  function renderClients() {
+    const tbody = $("tblClients").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.clients.forEach((c, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${c.name}</td>
+        <td>${c.type}</td>
+        <td>${c.gstin || ""}</td>
+        <td>${c.city || ""}</td>
+        <td>${c.partner || ""}</td>
+        <td>${c.active === "Yes" ? "✔" : ""}</td>
+        <td>
+          <button class="btn-edit" data-id="${c.id}">✏</button>
+          <button class="btn-delete" data-id="${c.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editClient(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteClient(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveClient() {
+    const name = $("c_name").value.trim();
+    if (!name) { setStatus("Client name required."); return; }
+
+    const editId = $("c_editId").value;
+    if (editId) {
+      const client = state.clients.find(c => c.id === editId);
+      if (client) {
+        client.name = name;
+        client.type = $("c_type").value;
+        client.partner = $("c_partner").value.trim();
+        client.gstin = $("c_gstin").value.trim();
+        client.pan = $("c_pan").value.trim();
+        client.mobile = $("c_mobile").value.trim();
+        client.email = $("c_email").value.trim();
+        client.city = $("c_city").value.trim();
+        client.gstFreq = $("c_gstFreq").value;
+        client.active = $("c_active").value;
+        setStatus("Client updated.");
+      }
+      cancelClientEdit();
+    } else {
+      state.clients.push({
+        id: genId("C"),
+        name, type: $("c_type").value, partner: $("c_partner").value.trim(),
+        gstin: $("c_gstin").value.trim(), pan: $("c_pan").value.trim(),
+        mobile: $("c_mobile").value.trim(), email: $("c_email").value.trim(),
+        city: $("c_city").value.trim(), gstFreq: $("c_gstFreq").value,
+        active: $("c_active").value
+      });
+      setStatus("Client added.");
+      clearClientForm();
+    }
+    saveState(); renderClients(); refreshClientDropdowns(); updateStats();
+  }
+
+  function editClient(id) {
+    const client = state.clients.find(c => c.id === id);
+    if (!client) return;
+    $("c_editId").value = id;
+    $("c_name").value = client.name;
+    $("c_type").value = client.type;
+    $("c_partner").value = client.partner;
+    $("c_gstin").value = client.gstin;
+    $("c_pan").value = client.pan;
+    $("c_mobile").value = client.mobile;
+    $("c_email").value = client.email;
+    $("c_city").value = client.city;
+    $("c_gstFreq").value = client.gstFreq;
+    $("c_active").value = client.active;
+    $("btnSaveClient").textContent = "💾 Update Client";
+    $("btnCancelEdit").style.display = "inline-flex";
+  }
+
+  function cancelClientEdit() {
+    $("c_editId").value = "";
+    clearClientForm();
+    $("btnSaveClient").textContent = "➕ Save Client";
+    $("btnCancelEdit").style.display = "none";
+  }
+
+  function clearClientForm() {
+    ["c_name","c_partner","c_gstin","c_pan","c_mobile","c_email","c_city"].forEach(id => $(id).value = "");
+    $("c_type").value = "Regular";
+    $("c_gstFreq").value = "Monthly";
+    $("c_active").value = "Yes";
+  }
+
+  function deleteClient(id) {
+    if (!confirm("Delete client?")) return;
+    state.clients = state.clients.filter(c => c.id !== id);
+    saveState(); renderClients(); refreshClientDropdowns(); updateStats();
+  }
+
+  function loadSampleClients() {
+    if (state.clients.length>0 && !confirm("Add demo data?")) return;
+    const samples = [
+      {name:"TrueBits Applications", city:"Kolar", type:"Regular"},
+      {name:"Sri Sai Traders", city:"Bengaluru", type:"Regular"},
+      {name:"Kiran Medicals", city:"Tumkur", type:"Regular"},
+      {name:"Mysore Auto", city:"Mysuru", type:"Regular"},
+      {name:"Shree Lakshmi", city:"Kolar", type:"Composition"}
+    ];
+    samples.forEach(s => {
+      state.clients.push({
+        id: genId("C"), name:s.name, type:s.type, partner:"", gstin:"", pan:"",
+        mobile:"", email:"", city:s.city, gstFreq:"Monthly", active:"Yes"
+      });
+    });
+    saveState(); renderClients(); refreshClientDropdowns(); updateStats();
+    setStatus("Demo data added.");
+  }
+
+  function exportCSV(rows, headers, filename) {
+    const csv = [headers.join(","), ...rows.map(r => headers.map(h => `"${(r[h]||"").toString().replace(/"/g,'""')}"`).join(","))].join("\r\n");
+    const blob = new Blob([csv], {type:"text/csv"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportClientsCSV() {
+    const rows = state.clients.map(c => ({Name:c.name,Type:c.type,Partner:c.partner,GSTIN:c.gstin,PAN:c.pan,Mobile:c.mobile,Email:c.email,City:c.city,Active:c.active}));
+    exportCSV(rows, ["Name","Type","Partner","GSTIN","PAN","Mobile","Email","City","Active"], "clients.csv");
+  }
+
+  function clearClients() {
+    if (!confirm("Clear all clients?")) return;
+    state.clients = [];
+    saveState(); renderClients(); refreshClientDropdowns(); updateStats();
+  }
+
+  // GST MODULE
+  function renderGST() {
+    const tbody = $("tblGST").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.gst.forEach((g, idx) => {
+      const client = state.clients.find(c => c.id===g.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${g.period}</td>
+        <td>${g.returnType}</td>
+        <td><span class="tag ${g.status==='Filed' ? 'tag-ok' : g.status==='Overdue' ? 'tag-overdue' : 'tag-pending'}">${g.status}</span></td>
+        <td>${g.filedOn || ""}</td>
+        <td>₹${g.amount || 0}</td>
+        <td>
+          <button class="btn-edit" data-id="${g.id}">✏</button>
+          <button class="btn-delete" data-id="${g.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editGST(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteGST(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveGST() {
+    const clientId = $("g_client").value;
+    const period = $("g_period").value.trim();
+    if (!clientId || !period) { setStatus("Select client & enter period."); return; }
+
+    const editId = $("g_editId").value;
+    if (editId) {
+      const gst = state.gst.find(g => g.id === editId);
+      if (gst) {
+        gst.clientId = clientId;
+        gst.period = period;
+        gst.returnType = $("g_returnType").value;
+        gst.status = $("g_status").value;
+        gst.filedOn = $("g_filedOn").value;
+        gst.amount = $("g_amount").value;
+        gst.notes = $("g_notes").value;
+        setStatus("GST entry updated.");
+      }
+      cancelGSTEdit();
+    } else {
+      state.gst.push({
+        id: genId("G"), clientId, period, returnType: $("g_returnType").value,
+        status: $("g_status").value, filedOn: $("g_filedOn").value,
+        amount: $("g_amount").value, notes: $("g_notes").value
+      });
+      setStatus("GST entry added.");
+      clearGSTForm();
+    }
+    saveState(); renderGST(); updateStats();
+  }
+
+  function editGST(id) {
+    const gst = state.gst.find(g => g.id === id);
+    if (!gst) return;
+    $("g_editId").value = id;
+    $("g_client").value = gst.clientId;
+    $("g_period").value = gst.period;
+    $("g_returnType").value = gst.returnType;
+    $("g_status").value = gst.status;
+    $("g_filedOn").value = gst.filedOn;
+    $("g_amount").value = gst.amount;
+    $("g_notes").value = gst.notes;
+    $("btnSaveGST").textContent = "💾 Update";
+    $("btnCancelGSTEdit").style.display = "inline-flex";
+  }
+
+  function cancelGSTEdit() {
+    $("g_editId").value = "";
+    clearGSTForm();
+    $("btnSaveGST").textContent = "✅ Save Entry";
+    $("btnCancelGSTEdit").style.display = "none";
+  }
+
+  function clearGSTForm() {
+    $("g_client").value = "";
+    $("g_period").value = "";
+    $("g_returnType").value = "GSTR-3B";
+    $("g_status").value = "Pending";
+    $("g_filedOn").value = "";
+    $("g_amount").value = "";
+    $("g_notes").value = "";
+  }
+
+  function deleteGST(id) {
+    if (!confirm("Delete entry?")) return;
+    state.gst = state.gst.filter(g => g.id !== id);
+    saveState(); renderGST(); updateStats();
+  }
+
+  function filterThisMonthGST() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth()+1).padStart(2,"0");
+    $("g_period").value = `${y}-${m}`;
+    setStatus("Period set to this month.");
+  }
+
+  function exportGSTCSV() {
+    const rows = state.gst.map(g => {
+      const client = state.clients.find(c => c.id===g.clientId);
+      return {Client:client?.name||"",Period:g.period,Return:g.returnType,Status:g.status,FiledOn:g.filedOn,Amount:g.amount};
+    });
+    exportCSV(rows, ["Client","Period","Return","Status","FiledOn","Amount"], "gst.csv");
+  }
+
+  function clearGST() {
+    if (!confirm("Clear all GST entries?")) return;
+    state.gst = [];
+    saveState(); renderGST(); updateStats();
+  }
+
+  // TASK MODULE
+  function renderTasks() {
+    const tbody = $("tblTasks").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.tasks.forEach((t, idx) => {
+      const client = state.clients.find(c => c.id===t.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${t.task}</td>
+        <td>${t.staff}</td>
+        <td>${t.due}</td>
+        <td><span class="tag ${t.priority==='High'||t.priority==='Critical' ? 'tag-overdue' : 'tag-pending'}">${t.priority}</span></td>
+        <td><span class="tag ${t.status==='Completed' ? 'tag-ok' : 'tag-pending'}">${t.status}</span></td>
+        <td>
+          <button class="btn-edit" data-id="${t.id}">✏</button>
+          <button class="btn-delete" data-id="${t.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editTask(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteTask(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveTask() {
+    const clientId = $("t_client").value;
+    const task = $("t_task").value.trim();
+    if (!clientId || !task) { setStatus("Select client & enter task."); return; }
+
+    const editId = $("t_editId").value;
+    if (editId) {
+      const t = state.tasks.find(x => x.id === editId);
+      if (t) {
+        t.clientId = clientId;
+        t.task = task;
+        t.staff = $("t_staff").value;
+        t.due = $("t_due").value;
+        t.priority = $("t_priority").value;
+        t.status = $("t_status").value;
+        t.notes = $("t_notes").value;
+        setStatus("Task updated.");
+      }
+      cancelTaskEdit();
+    } else {
+      state.tasks.push({
+        id: genId("T"), clientId, task, staff: $("t_staff").value,
+        due: $("t_due").value, priority: $("t_priority").value,
+        status: $("t_status").value, notes: $("t_notes").value
+      });
+      setStatus("Task added.");
+      clearTaskForm();
+    }
+    saveState(); renderTasks(); updateStats();
+  }
+
+  function editTask(id) {
+    const t = state.tasks.find(x => x.id === id);
+    if (!t) return;
+    $("t_editId").value = id;
+    $("t_client").value = t.clientId;
+    $("t_task").value = t.task;
+    $("t_staff").value = t.staff;
+    $("t_due").value = t.due;
+    $("t_priority").value = t.priority;
+    $("t_status").value = t.status;
+    $("t_notes").value = t.notes;
+    $("btnSaveTask").textContent = "💾 Update";
+    $("btnCancelTaskEdit").style.display = "inline-flex";
+  }
+
+  function cancelTaskEdit() {
+    $("t_editId").value = "";
+    clearTaskForm();
+    $("btnSaveTask").textContent = "➕ Save Task";
+    $("btnCancelTaskEdit").style.display = "none";
+  }
+
+  function clearTaskForm() {
+    $("t_client").value = "";
+    $("t_task").value = "";
+    $("t_staff").value = "";
+    $("t_due").value = "";
+    $("t_priority").value = "Normal";
+    $("t_status").value = "Open";
+    $("t_notes").value = "";
+  }
+
+  function deleteTask(id) {
+    if (!confirm("Delete task?")) return;
+    state.tasks = state.tasks.filter(t => t.id !== id);
+    saveState(); renderTasks(); updateStats();
+  }
+
+  function exportTasksCSV() {
+    const rows = state.tasks.map(t => {
+      const client = state.clients.find(c => c.id===t.clientId);
+      return {Client:client?.name||"",Task:t.task,Staff:t.staff,Due:t.due,Priority:t.priority,Status:t.status};
+    });
+    exportCSV(rows, ["Client","Task","Staff","Due","Priority","Status"], "tasks.csv");
+  }
+
+  function clearTasks() {
+    if (!confirm("Clear all tasks?")) return;
+    state.tasks = [];
+    saveState(); renderTasks(); updateStats();
+  }
+
+  // NOTICES MODULE
+  function renderNotices() {
+    const tbody = $("tblNotices").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.notices.forEach((n, idx) => {
+      const client = state.clients.find(c => c.id===n.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${n.type}</td>
+        <td>${n.ref}</td>
+        <td>${n.recv}</td>
+        <td>${n.due}</td>
+        <td><span class="tag ${n.status==='Reply Filed'||n.status==='Closed' ? 'tag-ok' : 'tag-pending'}">${n.status}</span></td>
+        <td>
+          <button class="btn-edit" data-id="${n.id}">✏</button>
+          <button class="btn-delete" data-id="${n.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editNotice(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteNotice(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveNotice() {
+    const clientId = $("n_client").value;
+    const type = $("n_type").value.trim();
+    if (!clientId || !type) { setStatus("Select client & enter type."); return; }
+
+    const editId = $("n_editId").value;
+    if (editId) {
+      const n = state.notices.find(x => x.id === editId);
+      if (n) {
+        n.clientId = clientId;
+        n.type = type;
+        n.ref = $("n_ref").value;
+        n.recv = $("n_recv").value;
+        n.due = $("n_due").value;
+        n.status = $("n_status").value;
+        n.notes = $("n_notes").value;
+        setStatus("Notice updated.");
+      }
+      cancelNoticeEdit();
+    } else {
+      state.notices.push({
+        id: genId("N"), clientId, type, ref: $("n_ref").value,
+        recv: $("n_recv").value, due: $("n_due").value,
+        status: $("n_status").value, notes: $("n_notes").value
+      });
+      setStatus("Notice added.");
+      clearNoticeForm();
+    }
+    saveState(); renderNotices(); updateStats();
+  }
+
+  function editNotice(id) {
+    const n = state.notices.find(x => x.id === id);
+    if (!n) return;
+    $("n_editId").value = id;
+    $("n_client").value = n.clientId;
+    $("n_type").value = n.type;
+    $("n_ref").value = n.ref;
+    $("n_recv").value = n.recv;
+    $("n_due").value = n.due;
+    $("n_status").value = n.status;
+    $("n_notes").value = n.notes;
+    $("btnSaveNotice").textContent = "💾 Update";
+    $("btnCancelNoticeEdit").style.display = "inline-flex";
+  }
+
+  function cancelNoticeEdit() {
+    $("n_editId").value = "";
+    clearNoticeForm();
+    $("btnSaveNotice").textContent = "➕ Save Notice";
+    $("btnCancelNoticeEdit").style.display = "none";
+  }
+
+  function clearNoticeForm() {
+    $("n_client").value = "";
+    $("n_type").value = "";
+    $("n_ref").value = "";
+    $("n_recv").value = "";
+    $("n_due").value = "";
+    $("n_status").value = "Pending";
+    $("n_notes").value = "";
+  }
+
+  function deleteNotice(id) {
+    if (!confirm("Delete notice?")) return;
+    state.notices = state.notices.filter(n => n.id !== id);
+    saveState(); renderNotices(); updateStats();
+  }
+
+  function exportNoticesCSV() {
+    const rows = state.notices.map(n => {
+      const client = state.clients.find(c => c.id===n.clientId);
+      return {Client:client?.name||"",Type:n.type,RefNo:n.ref,Received:n.recv,Due:n.due,Status:n.status};
+    });
+    exportCSV(rows, ["Client","Type","RefNo","Received","Due","Status"], "notices.csv");
+  }
+
+  function clearNotices() {
+    if (!confirm("Clear all notices?")) return;
+    state.notices = [];
+    saveState(); renderNotices(); updateStats();
+  }
+
+  // BILLING MODULE
+  function renderBilling() {
+    const tbody = $("tblBilling").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.billing.forEach((b, idx) => {
+      const client = state.clients.find(c => c.id===b.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${b.service}</td>
+        <td>₹${b.amount || 0}</td>
+        <td>${b.date || ""}</td>
+        <td>${b.paymentDate || ""}</td>
+        <td>${b.mode}</td>
+        <td><span class="tag ${b.status==='Paid' ? 'tag-ok' : 'tag-pending'}">${b.status}</span></td>
+        <td>
+          <button class="btn-edit" data-id="${b.id}">✏</button>
+          <button class="btn-delete" data-id="${b.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editBilling(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteBilling(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveBilling() {
+    const clientId = $("b_client").value;
+    const service = $("b_service").value.trim();
+    const amount = $("b_amount").value;
+    if (!clientId || !service || !amount) { setStatus("Fill required fields."); return; }
+
+    const editId = $("b_editId").value;
+    if (editId) {
+      const b = state.billing.find(x => x.id === editId);
+      if (b) {
+        b.clientId = clientId;
+        b.service = service;
+        b.amount = amount;
+        b.date = $("b_date").value;
+        b.paymentDate = $("b_paymentDate").value;
+        b.mode = $("b_mode").value;
+        b.status = $("b_status").value;
+        setStatus("Bill updated.");
+      }
+      cancelBillingEdit();
+    } else {
+      state.billing.push({
+        id: genId("B"), clientId, service, amount,
+        date: $("b_date").value, paymentDate: $("b_paymentDate").value,
+        mode: $("b_mode").value, status: $("b_status").value
+      });
+      setStatus("Bill added.");
+      clearBillingForm();
+    }
+    saveState(); renderBilling(); updateStats();
+  }
+
+  function editBilling(id) {
+    const b = state.billing.find(x => x.id === id);
+    if (!b) return;
+    $("b_editId").value = id;
+    $("b_client").value = b.clientId;
+    $("b_service").value = b.service;
+    $("b_amount").value = b.amount;
+    $("b_date").value = b.date;
+    $("b_paymentDate").value = b.paymentDate;
+    $("b_mode").value = b.mode;
+    $("b_status").value = b.status;
+    $("btnSaveBilling").textContent = "💾 Update";
+    $("btnCancelBillingEdit").style.display = "inline-flex";
+  }
+
+  function cancelBillingEdit() {
+    $("b_editId").value = "";
+    clearBillingForm();
+    $("btnSaveBilling").textContent = "💰 Save Bill";
+    $("btnCancelBillingEdit").style.display = "none";
+  }
+
+  function clearBillingForm() {
+    $("b_client").value = "";
+    $("b_service").value = "";
+    $("b_amount").value = "";
+    $("b_date").value = "";
+    $("b_paymentDate").value = "";
+    $("b_mode").value = "Pending";
+    $("b_status").value = "Pending";
+  }
+
+  function deleteBilling(id) {
+    if (!confirm("Delete bill?")) return;
+    state.billing = state.billing.filter(b => b.id !== id);
+    saveState(); renderBilling(); updateStats();
+  }
+
+  function exportBillingCSV() {
+    const rows = state.billing.map(b => {
+      const client = state.clients.find(c => c.id===b.clientId);
+      return {Client:client?.name||"",Service:b.service,Amount:b.amount,BillDate:b.date,PaymentDate:b.paymentDate,Mode:b.mode,Status:b.status};
+    });
+    exportCSV(rows, ["Client","Service","Amount","BillDate","PaymentDate","Mode","Status"], "billing.csv");
+  }
+
+  function clearBilling() {
+    if (!confirm("Clear all billing?")) return;
+    state.billing = [];
+    saveState(); renderBilling(); updateStats();
+  }
+
+  // ITR MODULE
+  function renderITR() {
+    const tbody = $("tblITR").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.itr.forEach((i, idx) => {
+      const client = state.clients.find(c => c.id===i.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${i.ay}</td>
+        <td>${i.type}</td>
+        <td>₹${i.income || 0}</td>
+        <td>₹${i.tax || 0}</td>
+        <td>₹${i.refund || 0}</td>
+        <td><span class="tag ${i.status==='Filed'||i.status==='Verified' ? 'tag-ok' : 'tag-pending'}">${i.status}</span></td>
+        <td>
+          <button class="btn-edit" data-id="${i.id}">✏</button>
+          <button class="btn-delete" data-id="${i.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editITR(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteITR(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveITR() {
+    const clientId = $("i_client").value;
+    const ay = $("i_ay").value.trim();
+    if (!clientId || !ay) { setStatus("Select client & enter AY."); return; }
+
+    const editId = $("i_editId").value;
+    if (editId) {
+      const i = state.itr.find(x => x.id === editId);
+      if (i) {
+        i.clientId = clientId;
+        i.ay = ay;
+        i.type = $("i_type").value;
+        i.income = $("i_income").value;
+        i.tax = $("i_tax").value;
+        i.refund = $("i_refund").value;
+        i.status = $("i_status").value;
+        setStatus("ITR updated.");
+      }
+      cancelITREdit();
+    } else {
+      state.itr.push({
+        id: genId("I"), clientId, ay, type: $("i_type").value,
+        income: $("i_income").value, tax: $("i_tax").value,
+        refund: $("i_refund").value, status: $("i_status").value
+      });
+      setStatus("ITR added.");
+      clearITRForm();
+    }
+    saveState(); renderITR(); updateStats();
+  }
+
+  function editITR(id) {
+    const i = state.itr.find(x => x.id === id);
+    if (!i) return;
+    $("i_editId").value = id;
+    $("i_client").value = i.clientId;
+    $("i_ay").value = i.ay;
+    $("i_type").value = i.type;
+    $("i_income").value = i.income;
+    $("i_tax").value = i.tax;
+    $("i_refund").value = i.refund;
+    $("i_status").value = i.status;
+    $("btnSaveITR").textContent = "💾 Update";
+    $("btnCancelITREdit").style.display = "inline-flex";
+  }
+
+  function cancelITREdit() {
+    $("i_editId").value = "";
+    clearITRForm();
+    $("btnSaveITR").textContent = "📄 Save ITR";
+    $("btnCancelITREdit").style.display = "none";
+  }
+
+  function clearITRForm() {
+    $("i_client").value = "";
+    $("i_ay").value = "";
+    $("i_type").value = "ITR-1";
+    $("i_income").value = "";
+    $("i_tax").value = "";
+    $("i_refund").value = "";
+    $("i_status").value = "Pending";
+  }
+
+  function deleteITR(id) {
+    if (!confirm("Delete ITR?")) return;
+    state.itr = state.itr.filter(i => i.id !== id);
+    saveState(); renderITR(); updateStats();
+  }
+
+  function exportITRCSV() {
+    const rows = state.itr.map(i => {
+      const client = state.clients.find(c => c.id===i.clientId);
+      return {Client:client?.name||"",AY:i.ay,Type:i.type,Income:i.income,Tax:i.tax,Refund:i.refund,Status:i.status};
+    });
+    exportCSV(rows, ["Client","AY","Type","Income","Tax","Refund","Status"], "itr.csv");
+  }
+
+  function clearITR() {
+    if (!confirm("Clear all ITR?")) return;
+    state.itr = [];
+    saveState(); renderITR(); updateStats();
+  }
+
+  // DOCUMENTS MODULE
+  function renderDocs() {
+    const tbody = $("tblDocs").querySelector("tbody");
+    tbody.innerHTML = "";
+    state.docs.forEach((d, idx) => {
+      const client = state.clients.find(c => c.id===d.clientId);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${client ? client.name : ""}</td>
+        <td>${d.period}</td>
+        <td>${d.type}</td>
+        <td><span class="tag ${d.status==='Verified' ? 'tag-ok' : d.status==='Received' ? 'tag-pending' : 'tag-pending'}">${d.status}</span></td>
+        <td>${d.receivedDate || ""}</td>
+        <td>${d.receivedBy || ""}</td>
+        <td>
+          <button class="btn-edit" data-id="${d.id}">✏</button>
+          <button class="btn-delete" data-id="${d.id}">🗑</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".btn-edit").forEach(btn => {
+      btn.addEventListener("click", () => editDocs(btn.getAttribute("data-id")));
+    });
+    tbody.querySelectorAll(".btn-delete").forEach(btn => {
+      btn.addEventListener("click", () => deleteDocs(btn.getAttribute("data-id")));
+    });
+  }
+
+  function saveDocs() {
+    const clientId = $("d_client").value;
+    const period = $("d_period").value.trim();
+    const type = $("d_type").value.trim();
+    if (!clientId || !period || !type) { setStatus("Fill required fields."); return; }
+
+    const editId = $("d_editId").value;
+    if (editId) {
+      const d = state.docs.find(x => x.id === editId);
+      if (d) {
+        d.clientId = clientId;
+        d.period = period;
+        d.type = type;
+        d.status = $("d_status").value;
+        d.receivedDate = $("d_receivedDate").value;
+        d.receivedBy = $("d_receivedBy").value;
+        setStatus("Document entry updated.");
+      }
+      cancelDocsEdit();
+    } else {
+      state.docs.push({
+        id: genId("D"), clientId, period, type,
+        status: $("d_status").value, receivedDate: $("d_receivedDate").value,
+        receivedBy: $("d_receivedBy").value
+      });
+      setStatus("Document entry added.");
+      clearDocsForm();
+    }
+    saveState(); renderDocs(); updateStats();
+  }
+
+  function editDocs(id) {
+    const d = state.docs.find(x => x.id === id);
+    if (!d) return;
+    $("d_editId").value = id;
+    $("d_client").value = d.clientId;
+    $("d_period").value = d.period;
+    $("d_type").value = d.type;
+    $("d_status").value = d.status;
+    $("d_receivedDate").value = d.receivedDate;
+    $("d_receivedBy").value = d.receivedBy;
+    $("btnSaveDocs").textContent = "💾 Update";
+    $("btnCancelDocsEdit").style.display = "inline-flex";
+  }
+
+  function cancelDocsEdit() {
+    $("d_editId").value = "";
+    clearDocsForm();
+    $("btnSaveDocs").textContent = "📂 Save Entry";
+    $("btnCancelDocsEdit").style.display = "none";
+  }
+
+  function clearDocsForm() {
+    $("d_client").value = "";
+    $("d_period").value = "";
+    $("d_type").value = "";
+    $("d_status").value = "Pending";
+    $("d_receivedDate").value = "";
+    $("d_receivedBy").value = "";
+  }
+
+  function deleteDocs(id) {
+    if (!confirm("Delete entry?")) return;
+    state.docs = state.docs.filter(d => d.id !== id);
+    saveState(); renderDocs(); updateStats();
+  }
+
+  function exportDocsCSV() {
+    const rows = state.docs.map(d => {
+      const client = state.clients.find(c => c.id===d.clientId);
+      return {Client:client?.name||"",Period:d.period,DocType:d.type,Status:d.status,ReceivedOn:d.receivedDate,ReceivedBy:d.receivedBy};
+    });
+    exportCSV(rows, ["Client","Period","DocType","Status","ReceivedOn","ReceivedBy"], "documents.csv");
+  }
+
+  function clearDocs() {
+    if (!confirm("Clear all documents?")) return;
+    state.docs = [];
+    saveState(); renderDocs(); updateStats();
+  }
+
+  // STATS
+  function updateStats() {
+    $("statTotalClients").textContent = state.clients.length;
+    $("statActiveClients").textContent = state.clients.filter(c => c.active === "Yes").length;
+    $("statGSTClients").textContent = state.clients.filter(c => c.gstFreq !== "None").length;
+    $("statPendingReturns").textContent = state.gst.filter(g => g.status !== "Filed").length;
+
+    $("statTotalReturns").textContent = state.gst.length;
+    $("statFiledReturns").textContent = state.gst.filter(g => g.status === "Filed").length;
+    $("statPendingGST").textContent = state.gst.filter(g => g.status === "Pending").length;
+    $("statOverdueReturns").textContent = state.gst.filter(g => g.status === "Overdue").length;
+
+    $("statTotalTasks").textContent = state.tasks.length;
+    $("statOpenTasks").textContent = state.tasks.filter(t => t.status !== "Completed").length;
+    $("statCompletedTasks").textContent = state.tasks.filter(t => t.status === "Completed").length;
+    $("statHighPriority").textContent = state.tasks.filter(t => t.priority === "High" || t.priority === "Critical").length;
+
+    $("statTotalNotices").textContent = state.notices.length;
+    $("statPendingNotices").textContent = state.notices.filter(n => n.status === "Pending").length;
+    $("statRepliedNotices").textContent = state.notices.filter(n => n.status === "Reply Filed").length;
+    $("statClosedNotices").textContent = state.notices.filter(n => n.status === "Closed").length;
+
+    $("statTotalBills").textContent = state.billing.length;
+    $("statPaidBills").textContent = state.billing.filter(b => b.status === "Paid").length;
+    const pending = state.billing.filter(b => b.status === "Pending").reduce((sum, b) => sum + (parseFloat(b.amount)||0), 0);
+    const total = state.billing.reduce((sum, b) => sum + (parseFloat(b.amount)||0), 0);
+    $("statPendingAmount").textContent = "₹" + pending;
+    $("statTotalRevenue").textContent = "₹" + total;
+
+    $("statTotalITR").textContent = state.itr.length;
+    $("statFiledITR").textContent = state.itr.filter(i => i.status !== "Pending").length;
+    $("statPendingITR").textContent = state.itr.filter(i => i.status === "Pending").length;
+    $("statRefundsExpected").textContent = state.itr.filter(i => parseFloat(i.refund||0) > 0).length;
+
+    $("statTotalDocs").textContent = state.docs.length;
+    $("statDocsReceived").textContent = state.docs.filter(d => d.status !== "Pending").length;
+    $("statDocsPending").textContent = state.docs.filter(d => d.status === "Pending").length;
+    $("statDocsComplete").textContent = state.docs.filter(d => d.status === "Verified").length;
+  }
+
+  // INIT
+  function initApp() {
+    loadState();
+    initNav();
+    refreshClientDropdowns();
+    renderClients();
+    renderGST();
+    renderTasks();
+    renderNotices();
+    renderBilling();
+    renderITR();
+    renderDocs();
+    updateStats();
+    setStatus("CA Suite initialized.");
+  }
+
+  // ATTACH EVENTS
+  $("btnSaveClient").addEventListener("click", saveClient);
+  $("btnCancelEdit").addEventListener("click", cancelClientEdit);
+  $("btnSampleClients").addEventListener("click", loadSampleClients);
+  $("btnExportClients").addEventListener("click", exportClientsCSV);
+  $("btnClearClients").addEventListener("click", clearClients);
+
+  $("btnSaveGST").addEventListener("click", saveGST);
+  $("btnCancelGSTEdit").addEventListener("click", cancelGSTEdit);
+  $("btnFilterThisMonth").addEventListener("click", filterThisMonthGST);
+  $("btnExportGST").addEventListener("click", exportGSTCSV);
+  $("btnClearGST").addEventListener("click", clearGST);
+
+  $("btnSaveTask").addEventListener("click", saveTask);
+  $("btnCancelTaskEdit").addEventListener("click", cancelTaskEdit);
+  $("btnExportTasks").addEventListener("click", exportTasksCSV);
+  $("btnClearTasks").addEventListener("click", clearTasks);
+
+  $("btnSaveNotice").addEventListener("click", saveNotice);
+  $("btnCancelNoticeEdit").addEventListener("click", cancelNoticeEdit);
+  $("btnExportNotices").addEventListener("click", exportNoticesCSV);
+  $("btnClearNotices").addEventListener("click", clearNotices);
+
+  $("btnSaveBilling").addEventListener("click", saveBilling);
+  $("btnCancelBillingEdit").addEventListener("click", cancelBillingEdit);
+  $("btnExportBilling").addEventListener("click", exportBillingCSV);
+  $("btnClearBilling").addEventListener("click", clearBilling);
+
+  $("btnSaveITR").addEventListener("click", saveITR);
+  $("btnCancelITREdit").addEventListener("click", cancelITREdit);
+  $("btnExportITR").addEventListener("click", exportITRCSV);
+  $("btnClearITR").addEventListener("click", clearITR);
+
+  $("btnSaveDocs").addEventListener("click", saveDocs);
+  $("btnCancelDocsEdit").addEventListener("click", cancelDocsEdit);
+  $("btnExportDocs").addEventListener("click", exportDocsCSV);
+  $("btnClearDocs").addEventListener("click", clearDocs);
+
+  // LICENSING SYSTEM
+  const ACTIVATION_CODE = "7922691122691179";
+  const OWNER_PASSWORD = "Neson@123";
+  const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+  const LICENSE_KEY = "tb_ca_suite_license_v2";
+
+  function checkLicenseStatus() {
+    const licenseData = localStorage.getItem(LICENSE_KEY);
+    
+    if (!licenseData) {
+      // First time - show activation
+      showActivationScreen();
+      return false;
+    }
+
+    try {
+      const license = JSON.parse(licenseData);
+      const now = Date.now();
+      
+      if (now > license.expiresOn) {
+        // Expired - show renewal screen
+        showExpiredScreen(license.expiresOn);
+        return false;
+      }
+      
+      // Valid license - proceed to app
+      return true;
+    } catch(e) {
+      // Corrupted data - show activation
+      showActivationScreen();
+      return false;
+    }
+  }
+
+  function showActivationScreen() {
+    document.getElementById("activationScreen").style.display = "flex";
+    document.getElementById("expiredScreen").style.display = "none";
+    document.getElementById("appShell").style.display = "none";
+  }
+
+  function showExpiredScreen(expiryTimestamp) {
+    const expiryDate = new Date(expiryTimestamp).toLocaleDateString("en-IN", {
+      year: "numeric", month: "long", day: "numeric"
+    });
+    document.getElementById("expiryDateDisplay").textContent = expiryDate;
+    document.getElementById("activationScreen").style.display = "none";
+    document.getElementById("expiredScreen").style.display = "flex";
+    document.getElementById("appShell").style.display = "none";
+  }
+
+  function showApp() {
+    document.getElementById("activationScreen").style.display = "none";
+    document.getElementById("expiredScreen").style.display = "none";
+    document.getElementById("appShell").style.display = "grid";
+    initApp();
+  }
+
+  function activateLicense() {
+    const code = document.getElementById("activationCodeInput").value.trim().replace(/-/g, "");
+    const msgEl = document.getElementById("activationMessage");
+    
+    if (!code) {
+      msgEl.innerHTML = '<span style="color:#dc2626;">❌ Please enter activation code</span>';
+      return;
+    }
+
+    if (code !== ACTIVATION_CODE) {
+      msgEl.innerHTML = '<span style="color:#dc2626;">❌ Incorrect Code. Please contact<br>+91 9036301914 — TrueBits Admin: Srinivas K V</span>';
+      return;
+    }
+
+    // Correct code - activate
+    const now = Date.now();
+    const license = {
+      activatedOn: now,
+      expiresOn: now + ONE_YEAR_MS,
+      version: "v2"
+    };
+    
+    localStorage.setItem(LICENSE_KEY, JSON.stringify(license));
+    
+    msgEl.innerHTML = '<span style="color:#16a34a; font-weight:600;">✅ Your 1-Year Subscription Has Been Successfully Activated!</span>';
+    
+    setTimeout(() => {
+      showApp();
+    }, 1500);
+  }
+
+  function renewLicense() {
+    const password = document.getElementById("ownerPasswordInput").value.trim();
+    const msgEl = document.getElementById("renewMessage");
+    
+    if (!password) {
+      msgEl.innerHTML = '<span style="color:#dc2626;">❌ Enter password</span>';
+      return;
+    }
+
+    if (password !== OWNER_PASSWORD) {
+      msgEl.innerHTML = '<span style="color:#dc2626;">❌ Incorrect password</span>';
+      return;
+    }
+
+    // Correct password - renew
+    const now = Date.now();
+    const license = {
+      activatedOn: now,
+      expiresOn: now + ONE_YEAR_MS,
+      version: "v2"
+    };
+    
+    localStorage.setItem(LICENSE_KEY, JSON.stringify(license));
+    
+    msgEl.innerHTML = '<span style="color:#16a34a; font-weight:600;">✅ Renewed successfully!</span>';
+    
+    setTimeout(() => {
+      showApp();
+    }, 1500);
+  }
+
+  // Attach activation events
+  document.getElementById("btnActivate").addEventListener("click", activateLicense);
+  document.getElementById("activationCodeInput").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") activateLicense();
+  });
+  
+  document.getElementById("btnRenew").addEventListener("click", renewLicense);
+  document.getElementById("ownerPasswordInput").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") renewLicense();
+  });
+
+  window.addEventListener("load", () => {
+    // Check license on load
+    if (checkLicenseStatus()) {
+      showApp();
+    }
+  });
+})();
+</script>
+</body>
+</html>
